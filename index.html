@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mayer's Multimedia Cognitive Learning Theory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a18;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 500;
+      color: #1a1a18;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #6b6b66;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #9c9a92;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 2rem 0 10px;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .five-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .phase-grid { grid-template-columns: 1fr; }
+      .five-grid { grid-template-columns: repeat(2, 1fr); }
+      .principles-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: #ffffff;
+      border: 0.5px solid #d6d4cc;
+      border-radius: 12px;
+      padding: 1.1rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      min-height: 110px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .card:hover {
+      border-color: #b0aea6;
+      background: #faf9f6;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .card.flipped {
+      border-color: #8a8880;
+      background: #faf9f6;
+    }
+
+    .card .front,
+    .card .back {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      position: absolute;
+      inset: 0;
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .card .back {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .card.flipped .front {
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+
+    .card.flipped .back {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .phase-number {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a18;
+      line-height: 1.35;
+    }
+
+    .click-hint {
+      font-size: 11px;
+      color: #b0aea6;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .back-label {
+      font-size: 10px;
+      font-weight: 500;
+      color: #9c9a92;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .phase-desc {
+      font-size: 12.5px;
+      color: #444441;
+      line-height: 1.6;
+    }
+
+    /* Five-step cards (compact) */
+    .five-grid .card {
+      min-height: 90px;
+      padding: 0.9rem 0.8rem;
+    }
+
+    .five-grid .card .front,
+    .five-grid .card .back {
+      padding: 0.9rem 0.8rem;
+    }
+
+    .five-grid .phase-title {
+      font-size: 12.5px;
+    }
+
+    /* Principle cards */
+    .principle-card {
+      background: #ffffff;
+      border: 0.5px solid #d6d4cc;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+      min-height: 68px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .principle-card:hover {
+      border-color: #b0aea6;
+      background: #faf9f6;
+    }
+
+    .principle-card.flipped {
+      border-color: #8a8880;
+      background: #faf9f6;
+    }
+
+    .principle-card .front,
+    .principle-card .back {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      position: absolute;
+      inset: 0;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .principle-card .back {
+      opacity: 0;
+      transform: translateY(5px);
+      pointer-events: none;
+    }
+
+    .principle-card.flipped .front {
+      opacity: 0;
+      transform: translateY(-5px);
+      pointer-events: none;
+    }
+
+    .principle-card.flipped .back {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .p-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1a18;
+    }
+
+    .p-desc {
+      font-size: 12px;
+      color: #444441;
+      line-height: 1.6;
+      margin-top: 2px;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #6b6b66;
+      background: none;
+      border: 0.5px solid #b0aea6;
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 1.5rem;
+      font-family: inherit;
+    }
+
+    .reset-btn:hover { background: #eeede9; }
+
+    /* Color accents */
+    .teal   { color: #0F6E56; }
+    .blue   { color: #185FA5; }
+    .coral  { color: #993C1D; }
+    .purple { color: #534AB7; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Mayer's Multimedia Cognitive Learning Theory</h1>
+    <p>Click any card to reveal its description. Click again to flip back.</p>
+  </header>
+
+  <!-- Three Core Assumptions -->
+  <p class="section-label">Three core assumptions</p>
+  <div class="phase-grid">
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number teal">Channel 1</div>
+        <div class="phase-title">Dual-Channel Assumption</div>
+        <div class="click-hint">↓ click to reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label teal">Dual-Channel Assumption</div>
+        <div class="phase-desc">Humans process information through two separate channels — one for auditory/verbal material and one for visual/pictorial material. Each channel works independently but can coordinate to build meaning.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number blue">Channel 2</div>
+        <div class="phase-title">Limited Capacity Assumption</div>
+        <div class="click-hint">↓ click to reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label blue">Limited Capacity Assumption</div>
+        <div class="phase-desc">Each channel can only process a small amount of information at one time. Overloading either channel disrupts learning. Effective materials respect cognitive limits and avoid unnecessary complexity.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number coral">Channel 3</div>
+        <div class="phase-title">Active Processing Assumption</div>
+        <div class="click-hint">↓ click to reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label coral">Active Processing Assumption</div>
+        <div class="phase-desc">Meaningful learning requires active cognitive engagement. Learners must select relevant information, organize it into coherent structures, and integrate it with prior knowledge to construct understanding.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Five Cognitive Processes -->
+  <p class="section-label">Five cognitive processes</p>
+  <div class="five-grid">
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number purple">Step 1</div>
+        <div class="phase-title">Selecting Words</div>
+        <div class="click-hint">↓ reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label purple">Selecting Words</div>
+        <div class="phase-desc">The learner pays attention to relevant spoken or written words and stores them temporarily in verbal working memory.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number purple">Step 2</div>
+        <div class="phase-title">Selecting Images</div>
+        <div class="click-hint">↓ reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label purple">Selecting Images</div>
+        <div class="phase-desc">The learner pays attention to relevant images or animations and stores them temporarily in visual working memory.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number purple">Step 3</div>
+        <div class="phase-title">Organizing Words</div>
+        <div class="click-hint">↓ reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label purple">Organizing Words</div>
+        <div class="phase-desc">The learner builds a verbal mental model by arranging selected words into a coherent structure — sequences, cause-effect, or hierarchies.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number purple">Step 4</div>
+        <div class="phase-title">Organizing Images</div>
+        <div class="click-hint">↓ reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label purple">Organizing Images</div>
+        <div class="phase-desc">The learner builds a pictorial mental model by arranging selected images into a coherent spatial or temporal structure.</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggle(this)">
+      <div class="front">
+        <div class="phase-number purple">Step 5</div>
+        <div class="phase-title">Integrating</div>
+        <div class="click-hint">↓ reveal</div>
+      </div>
+      <div class="back">
+        <div class="back-label purple">Integrating</div>
+        <div class="phase-desc">The learner connects verbal and pictorial models with each other and with prior knowledge in long-term memory to construct deep understanding.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 12 Design Principles -->
+  <p class="section-label">12 design principles</p>
+  <div class="principles-grid">
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Multimedia Principle</div></div>
+      <div class="back"><div class="p-desc">Learning is deeper when words and pictures are combined than when words are presented alone. Visuals activate the pictorial channel alongside the verbal channel.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Contiguity Principle</div></div>
+      <div class="back"><div class="p-desc">Corresponding words and pictures should be placed near each other so learners don't have to search to connect them spatially.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Temporal Contiguity Principle</div></div>
+      <div class="back"><div class="p-desc">Corresponding animation and narration should be presented simultaneously rather than in sequence so both channels receive matching information at the same moment.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Coherence Principle</div></div>
+      <div class="back"><div class="p-desc">Remove extraneous words, pictures, and sounds. Interesting but irrelevant material can hurt learning by occupying limited working memory capacity.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Modality Principle</div></div>
+      <div class="back"><div class="p-desc">Use spoken narration with animation rather than on-screen text. Narration uses the auditory channel while the visual channel stays free to process images.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Redundancy Principle</div></div>
+      <div class="back"><div class="p-desc">Do not present the same information as both on-screen text and narration simultaneously. Redundant text forces the visual channel to process what the auditory channel already handles.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Signaling Principle</div></div>
+      <div class="back"><div class="p-desc">Add cues such as highlights, arrows, outlines, and headings to guide learners' attention toward essential material and its organization.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Segmenting Principle</div></div>
+      <div class="back"><div class="p-desc">Present a complex lesson in learner-paced segments rather than as a continuous stream. Breaking material into chunks reduces transient load on working memory.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Pre-Training Principle</div></div>
+      <div class="back"><div class="p-desc">Ensure learners know the names and characteristics of key concepts before the main lesson. Pre-training frees capacity during instruction to focus on relationships.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Personalization Principle</div></div>
+      <div class="back"><div class="p-desc">Use conversational language and first or second person phrasing rather than formal language. A social tone prompts learners to engage more actively.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Voice Principle</div></div>
+      <div class="back"><div class="p-desc">Use a human voice rather than a machine voice for narration. Even a standard accent is more effective than a synthesized voice for promoting deeper processing.</div></div>
+    </div>
+
+    <div class="principle-card" onclick="toggle(this)">
+      <div class="front"><div class="p-title">Image Principle</div></div>
+      <div class="back"><div class="p-desc">Adding a picture of the instructor on screen does not improve learning. The image occupies visual resources without adding informational value for most learners.</div></div>
+    </div>
+
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">↺ Reset all cards</button>
+
+</div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('flipped');
+  }
+  function resetAll() {
+    document.querySelectorAll('.card, .principle-card').forEach(c => c.classList.remove('flipped'));
+  }
+</script>
+</body>
+</html>
